@@ -18,6 +18,8 @@ dependencies {
     compileOnly(libs.android.gradlePlugin)
     compileOnly(libs.kotlin.gradlePlugin)
     compileOnly(libs.compose.gradlePlugin)
+    compileOnly(libs.ksp.gradlePlugin)
+    compileOnly(libs.room3.gradlePlugin)
 }
 
 gradlePlugin {
@@ -29,6 +31,10 @@ gradlePlugin {
         register("kmpCompose") {
             id = libs.plugins.gasoclaro.kmp.compose.get().pluginId
             implementationClass = "studio.mialdea.gasoclaro.buildlogic.KmpComposeConventionPlugin"
+        }
+        register("room") {
+            id = libs.plugins.gasoclaro.room.get().pluginId
+            implementationClass = "studio.mialdea.gasoclaro.buildlogic.RoomConventionPlugin"
         }
         register("androidApplication") {
             id = libs.plugins.gasoclaro.android.application.get().pluginId
