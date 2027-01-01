@@ -19,15 +19,34 @@
     <string name="distance_km">A %1$s km en línea recta</string>
     <string name="distance_very_close">A menos de 0,1 km</string>
     <string name="typical_car">Calculado con un coche tipo: %1$s litros por repostaje y %2$s l/100 km.</string>
-    <string name="consulted_at">Consultado a las %1$s · Datos del Ministerio</string>
+    <string name="consulted_today">Consultado hoy a las %1$s</string>
+    <string name="consulted_yesterday">Consultado ayer a las %1$s</string>
+    <string name="consulted_earlier">Consultado el %1$s %2$s a las %3$s</string>
+    <string name="data_source">Datos del Ministerio</string>
+    <string-array name="months_short">
+        <item>ene</item>
+        <item>feb</item>
+        <item>mar</item>
+        <item>abr</item>
+        <item>may</item>
+        <item>jun</item>
+        <item>jul</item>
+        <item>ago</item>
+        <item>sep</item>
+        <item>oct</item>
+        <item>nov</item>
+        <item>dic</item>
+    </string-array>
     <string name="nearby_title">A menos de %1$s km, de más barata a más cara</string>
     <string name="loading">Consultando los precios oficiales</string>
     <string name="refresh">Actualizar</string>
+    <string name="refreshing">Actualizando</string>
     <string name="retry">Reintentar</string>
     <string name="empty_title">Ninguna gasolinera a menos de %1$s km vende este combustible</string>
     <string name="empty_detail">Esta primera versión solo cubre la provincia de Valencia.</string>
     <string name="error_no_connection">Parece que no tienes conexión</string>
     <string name="error_unavailable">El servicio oficial de precios no responde</string>
     <string name="error_unreadable">El servicio oficial ha enviado datos que no podemos leer</string>
+    <string name="error_not_saved">No hemos podido guardar los precios. Comprueba que te queda espacio en el móvil</string>
     <string name="refresh_failed">No se ha podido actualizar: %1$s. Estos son los últimos precios buenos.</string>
 </resources>

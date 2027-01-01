@@ -17,15 +17,15 @@ the Ministry or any fuel brand.*
 - Official prices for the province of Valencia, with a second host when the first one fails.
 - Advice that includes the detour, for a typical car.
 - Diesel, petrol 95 and 98, and LPG.
-- The time of the consultation is always visible, and a failed refresh keeps the last good prices.
+- Opens with the last prices, even offline, and always says the day and time they were consulted.
 - Spanish and English, light and dark, text up to 200 %.
 
-Next: a local database so it opens offline, your own car and usual station, and the iPhone app.
+Next: your own car and usual station, and the iPhone app.
 
 ## Stack
 
-Kotlin Multiplatform, Compose Multiplatform, coroutines and Flow, Ktor, kotlinx.serialization, Koin.
-Tests with kotlin.test, Ktor MockEngine and Roborazzi.
+Kotlin Multiplatform, Compose Multiplatform, coroutines and Flow, Ktor, kotlinx.serialization, Room,
+Koin. Tests with kotlin.test, Turbine, Ktor MockEngine and Roborazzi.
 
 ## Structure
 
@@ -33,7 +33,7 @@ Tests with kotlin.test, Ktor MockEngine and Roborazzi.
 |---|---|
 | `core:domain` | Models and rules, plain Kotlin |
 | `core:network` | Client for the official service |
-| `core:data` | Repositories |
+| `core:data` | Local database and repositories |
 | `shared` | Screens, view models and dependency injection |
 | `androidApp` | Android entry point and location |
 
@@ -45,7 +45,7 @@ Needs JDK 21 and the Android SDK.
 
 ```bash
 ./gradlew :androidApp:assembleDebug
-./gradlew testAndroidHostTest :androidApp:testDebugUnitTest
+./gradlew testAndroidHostTest :core:data:jvmTest :androidApp:testDebugUnitTest
 ./gradlew :androidApp:recordRoborazziDebug   # refresh the screenshots
 ```
 

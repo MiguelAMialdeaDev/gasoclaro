@@ -1,0 +1,135 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "f6ec5f858bd46594e26345bdf9ff26bd",
+    "entities": [
+      {
+        "tableName": "consultation",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`province_id` TEXT NOT NULL, `consulted_at` INTEGER NOT NULL, PRIMARY KEY(`province_id`))",
+        "fields": [
+          {
+            "fieldPath": "provinceId",
+            "columnName": "province_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "consultedAtMillis",
+            "columnName": "consulted_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "province_id"
+          ]
+        }
+      },
+      {
+        "tableName": "station",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `province_id` TEXT NOT NULL, `brand` TEXT NOT NULL, `address` TEXT NOT NULL, `town` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `diesel` INTEGER, `gasoline_95` INTEGER, `gasoline_98` INTEGER, `lpg` INTEGER, PRIMARY KEY(`id`), FOREIGN KEY(`province_id`) REFERENCES `consultation`(`province_id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "provinceId",
+            "columnName": "province_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "brand",
+            "columnName": "brand",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "address",
+            "columnName": "address",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "town",
+            "columnName": "town",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "latitude",
+            "columnName": "latitude",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "longitude",
+            "columnName": "longitude",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "diesel",
+            "columnName": "diesel",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "gasoline95",
+            "columnName": "gasoline_95",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "gasoline98",
+            "columnName": "gasoline_98",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "lpg",
+            "columnName": "lpg",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_station_province_id",
+            "unique": false,
+            "columnNames": [
+              "province_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_station_province_id` ON `${TABLE_NAME}` (`province_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "consultation",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "province_id"
+            ],
+            "referencedColumns": [
+              "province_id"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'f6ec5f858bd46594e26345bdf9ff26bd')"
+    ]
+  }
+}

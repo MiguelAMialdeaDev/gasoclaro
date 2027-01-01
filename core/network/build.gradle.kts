@@ -4,6 +4,9 @@ plugins {
 }
 
 kotlin {
+    // Needed by the database tests of core:data, which run on the JVM.
+    jvm()
+
     sourceSets {
         commonMain.dependencies {
             implementation(project(":core:domain"))

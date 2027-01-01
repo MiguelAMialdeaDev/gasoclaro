@@ -15,8 +15,9 @@ import studio.mialdea.gasoclaro.core.domain.model.GeoPoint
 import studio.mialdea.gasoclaro.core.domain.model.PricePerLitre
 import studio.mialdea.gasoclaro.core.domain.model.Station
 import studio.mialdea.gasoclaro.core.domain.model.StationId
-import studio.mialdea.gasoclaro.core.domain.repository.StationsResult.Reason
+import studio.mialdea.gasoclaro.core.domain.repository.RefreshResult.Reason
 import studio.mialdea.gasoclaro.core.domain.usecase.RecommendStation
+import studio.mialdea.gasoclaro.shared.home.ConsultedAt
 import studio.mialdea.gasoclaro.shared.home.HomeContent
 import studio.mialdea.gasoclaro.shared.home.HomeScreen
 import studio.mialdea.gasoclaro.shared.home.HomeState
@@ -57,7 +58,15 @@ class HomeScreenshotTest(private val case: Case) {
         private val switch = ready(cheap + expensive)
         private val stay = ready(cheap.filterNot { it.brand == "LOWCOST24H" })
         private val offline = switch.copy(
-            content = (switch.content as HomeContent.Ready).copy(refreshError = Reason.SOURCE_UNAVAILABLE),
+            content = (switch.content as HomeContent.Ready).copy(
+                consultedAt = ConsultedAt.Yesterday("18:05"),
+                refreshError = Reason.SOURCE_UNAVAILABLE,
+            ),
+        )
+
+        private val savedDaysAgo = switch.copy(
+            isRefreshing = true,
+            content = (switch.content as HomeContent.Ready).copy(consultedAt = ConsultedAt.Earlier(30, 12, "18:05")),
         )
 
         @JvmStatic
@@ -68,6 +77,7 @@ class HomeScreenshotTest(private val case: Case) {
             Case("switch_font200", switch, fontScale = 2f),
             Case("stay_light", stay),
             Case("refresh_failed", offline),
+            Case("saved_days_ago", savedDaysAgo),
             Case("loading", HomeState()),
             Case("failed", HomeState(content = HomeContent.Failed(Reason.NO_CONNECTION))),
             Case("no_stations", HomeState(fuel = Fuel.LPG, content = HomeContent.NoStations)),
@@ -75,7 +85,7 @@ class HomeScreenshotTest(private val case: Case) {
 
         private fun ready(stations: List<Station>): HomeState {
             val recommendation = checkNotNull(RecommendStation()(stations, Fuel.DIESEL, here))
-            return HomeState(origin = Origin.DEVICE, content = HomeContent.Ready(recommendation, "18:05"))
+            return HomeState(origin = Origin.DEVICE, content = HomeContent.Ready(recommendation, ConsultedAt.Today("18:05")))
         }
 
         private fun station(brand: String, address: String, latitude: Double, longitude: Double, diesel: Int) = Station(

@@ -34,11 +34,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
 import studio.mialdea.gasoclaro.core.domain.model.Fuel
 import studio.mialdea.gasoclaro.core.domain.model.Station
 import studio.mialdea.gasoclaro.core.domain.model.Vehicle
-import studio.mialdea.gasoclaro.core.domain.repository.StationsResult
+import studio.mialdea.gasoclaro.core.domain.repository.RefreshResult
 import studio.mialdea.gasoclaro.core.domain.usecase.Advice
 import studio.mialdea.gasoclaro.core.domain.usecase.NearbyStation
 import studio.mialdea.gasoclaro.core.domain.usecase.Recommendation
@@ -49,13 +50,17 @@ import studio.mialdea.gasoclaro.shared.resources.advice_stay
 import studio.mialdea.gasoclaro.shared.resources.advice_stay_detail
 import studio.mialdea.gasoclaro.shared.resources.advice_switch
 import studio.mialdea.gasoclaro.shared.resources.advice_switch_detail
-import studio.mialdea.gasoclaro.shared.resources.consulted_at
+import studio.mialdea.gasoclaro.shared.resources.consulted_earlier
+import studio.mialdea.gasoclaro.shared.resources.consulted_today
+import studio.mialdea.gasoclaro.shared.resources.consulted_yesterday
+import studio.mialdea.gasoclaro.shared.resources.data_source
 import studio.mialdea.gasoclaro.shared.resources.decimal_separator
 import studio.mialdea.gasoclaro.shared.resources.distance_km
 import studio.mialdea.gasoclaro.shared.resources.distance_very_close
 import studio.mialdea.gasoclaro.shared.resources.empty_detail
 import studio.mialdea.gasoclaro.shared.resources.empty_title
 import studio.mialdea.gasoclaro.shared.resources.error_no_connection
+import studio.mialdea.gasoclaro.shared.resources.error_not_saved
 import studio.mialdea.gasoclaro.shared.resources.error_unavailable
 import studio.mialdea.gasoclaro.shared.resources.error_unreadable
 import studio.mialdea.gasoclaro.shared.resources.fuel_diesel
@@ -64,12 +69,14 @@ import studio.mialdea.gasoclaro.shared.resources.fuel_gasoline_98
 import studio.mialdea.gasoclaro.shared.resources.fuel_lpg
 import studio.mialdea.gasoclaro.shared.resources.loading
 import studio.mialdea.gasoclaro.shared.resources.location_unavailable
+import studio.mialdea.gasoclaro.shared.resources.months_short
 import studio.mialdea.gasoclaro.shared.resources.nearby_title
 import studio.mialdea.gasoclaro.shared.resources.origin_device
 import studio.mialdea.gasoclaro.shared.resources.origin_valencia
 import studio.mialdea.gasoclaro.shared.resources.price_per_litre
 import studio.mialdea.gasoclaro.shared.resources.refresh
 import studio.mialdea.gasoclaro.shared.resources.refresh_failed
+import studio.mialdea.gasoclaro.shared.resources.refreshing
 import studio.mialdea.gasoclaro.shared.resources.refuel_cost
 import studio.mialdea.gasoclaro.shared.resources.retry
 import studio.mialdea.gasoclaro.shared.resources.title
@@ -251,19 +258,22 @@ private fun AdviceCard(recommendation: Recommendation, vehicle: Vehicle, numbers
 }
 
 @Composable
-private fun Freshness(consultedAt: String, isRefreshing: Boolean, onIntent: (HomeIntent) -> Unit) {
-    FlowRow(
-        modifier = Modifier.padding(horizontal = ScreenMargin).fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        itemVerticalAlignment = Alignment.CenterVertically,
+private fun Freshness(consultedAt: ConsultedAt, isRefreshing: Boolean, onIntent: (HomeIntent) -> Unit) {
+    Row(
+        modifier = Modifier.padding(horizontal = ScreenMargin),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            text = stringResource(Res.string.consulted_at, consultedAt),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
+            Text(consultedAt.label(), style = MaterialTheme.typography.bodyMedium)
+            Text(
+                text = stringResource(Res.string.data_source),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         TextButton(onClick = { onIntent(HomeIntent.Refresh) }, enabled = !isRefreshing) {
-            Text(stringResource(Res.string.refresh))
+            Text(stringResource(if (isRefreshing) Res.string.refreshing else Res.string.refresh))
         }
     }
 }
@@ -355,6 +365,16 @@ private fun distanceLabel(distanceKm: Double, numbers: NumberFormatter): String 
         stringResource(Res.string.distance_km, numbers.short(distanceKm))
     }
 
+@Composable
+private fun ConsultedAt.label(): String = when (this) {
+    is ConsultedAt.Today -> stringResource(Res.string.consulted_today, time)
+    is ConsultedAt.Yesterday -> stringResource(Res.string.consulted_yesterday, time)
+    is ConsultedAt.Earlier -> {
+        val monthName = stringArrayResource(Res.array.months_short).getOrElse(month - 1) { month.toString() }
+        stringResource(Res.string.consulted_earlier, day, monthName, time)
+    }
+}
+
 private const val SHORTEST_SHOWN_KM = 0.1
 private const val TABULAR_FIGURES = "tnum"
 
@@ -366,11 +386,12 @@ private val Fuel.label: StringResource
         Fuel.LPG -> Res.string.fuel_lpg
     }
 
-private val StationsResult.Reason.label: StringResource
+private val RefreshResult.Reason.label: StringResource
     get() = when (this) {
-        StationsResult.Reason.NO_CONNECTION -> Res.string.error_no_connection
-        StationsResult.Reason.SOURCE_UNAVAILABLE -> Res.string.error_unavailable
-        StationsResult.Reason.UNREADABLE_DATA -> Res.string.error_unreadable
+        RefreshResult.Reason.NO_CONNECTION -> Res.string.error_no_connection
+        RefreshResult.Reason.SOURCE_UNAVAILABLE -> Res.string.error_unavailable
+        RefreshResult.Reason.UNREADABLE_DATA -> Res.string.error_unreadable
+        RefreshResult.Reason.NOT_SAVED -> Res.string.error_not_saved
     }
 
 private val Station.placeLabel: String

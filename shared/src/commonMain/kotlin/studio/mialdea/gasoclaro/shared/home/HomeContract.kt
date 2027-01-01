@@ -2,7 +2,7 @@ package studio.mialdea.gasoclaro.shared.home
 
 import studio.mialdea.gasoclaro.core.domain.model.Fuel
 import studio.mialdea.gasoclaro.core.domain.model.Vehicle
-import studio.mialdea.gasoclaro.core.domain.repository.StationsResult
+import studio.mialdea.gasoclaro.core.domain.repository.RefreshResult
 import studio.mialdea.gasoclaro.core.domain.usecase.Recommendation
 
 data class HomeState(
@@ -19,21 +19,23 @@ enum class Origin { VALENCIA, DEVICE }
 sealed interface HomeContent {
     data object Loading : HomeContent
 
-    /** Nothing to show: the first load failed. */
-    data class Failed(val reason: StationsResult.Reason) : HomeContent
+    /** There are no saved prices and the consultation failed. */
+    data class Failed(val reason: RefreshResult.Reason) : HomeContent
 
     data object NoStations : HomeContent
 
     data class Ready(
         val recommendation: Recommendation,
-        /** Local time, already as "18:05". */
-        val consultedAt: String,
+        val consultedAt: ConsultedAt,
         /** Set when the last refresh failed and these prices are the previous ones. */
-        val refreshError: StationsResult.Reason? = null,
+        val refreshError: RefreshResult.Reason? = null,
     ) : HomeContent
 }
 
 sealed interface HomeIntent {
+    /** Sent every time the screen comes to the foreground. */
+    data object ScreenShown : HomeIntent
+
     data object Refresh : HomeIntent
 
     data class SelectFuel(val fuel: Fuel) : HomeIntent
