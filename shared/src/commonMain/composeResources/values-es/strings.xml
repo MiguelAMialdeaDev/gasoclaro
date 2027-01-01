@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="decimal_separator">,</string>
+    <string name="title">Dónde repostar</string>
+    <string name="fuel_diesel">Diésel</string>
+    <string name="fuel_gasoline_95">Gasolina 95</string>
+    <string name="fuel_gasoline_98">Gasolina 98</string>
+    <string name="fuel_lpg">GLP</string>
+    <string name="origin_valencia">Cerca del centro de València</string>
+    <string name="origin_device">Cerca de ti</string>
+    <string name="use_my_location">Usar mi ubicación</string>
+    <string name="location_unavailable">No hemos podido saber dónde estás. Comprueba que la ubicación está activada y vuelve a probar.</string>
+    <string name="advice_stay">La que tienes más cerca es buena opción</string>
+    <string name="advice_stay_detail">Ninguna otra de la zona te ahorra lo suficiente como para desviarte.</string>
+    <string name="advice_switch">Compensa ir: ahorras %1$s €</string>
+    <string name="advice_switch_detail">Frente a %1$s, la que tienes más cerca. Incluye un desvío de unos %2$s km.</string>
+    <string name="price_per_litre">%1$s €/l</string>
+    <string name="refuel_cost">%1$s € por %2$s litros</string>
+    <string name="distance_km">A %1$s km en línea recta</string>
+    <string name="distance_very_close">A menos de 0,1 km</string>
+    <string name="typical_car">Calculado con un coche tipo: %1$s litros por repostaje y %2$s l/100 km.</string>
+    <string name="consulted_at">Consultado a las %1$s · Datos del Ministerio</string>
+    <string name="nearby_title">A menos de %1$s km, de más barata a más cara</string>
+    <string name="loading">Consultando los precios oficiales</string>
+    <string name="refresh">Actualizar</string>
+    <string name="retry">Reintentar</string>
+    <string name="empty_title">Ninguna gasolinera a menos de %1$s km vende este combustible</string>
+    <string name="empty_detail">Esta primera versión solo cubre la provincia de Valencia.</string>
+    <string name="error_no_connection">Parece que no tienes conexión</string>
+    <string name="error_unavailable">El servicio oficial de precios no responde</string>
+    <string name="error_unreadable">El servicio oficial ha enviado datos que no podemos leer</string>
+    <string name="refresh_failed">No se ha podido actualizar: %1$s. Estos son los últimos precios buenos.</string>
+</resources>

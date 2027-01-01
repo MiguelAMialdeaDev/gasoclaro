@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="decimal_separator">.</string>
+    <string name="title">Where to refuel</string>
+    <string name="fuel_diesel">Diesel</string>
+    <string name="fuel_gasoline_95">Petrol 95</string>
+    <string name="fuel_gasoline_98">Petrol 98</string>
+    <string name="fuel_lpg">LPG</string>
+    <string name="origin_valencia">Near Valencia city centre</string>
+    <string name="origin_device">Near you</string>
+    <string name="use_my_location">Use my location</string>
+    <string name="location_unavailable">We could not get your location. Check that it is on and try again.</string>
+    <string name="advice_stay">Your closest station is a good choice</string>
+    <string name="advice_stay_detail">No other station nearby saves you enough to be worth the drive.</string>
+    <string name="advice_switch">Worth going: you save %1$s €</string>
+    <string name="advice_switch_detail">Compared with %1$s, your closest station. Detour of about %2$s km included.</string>
+    <string name="price_per_litre">%1$s €/l</string>
+    <string name="refuel_cost">%1$s € for %2$s litres</string>
+    <string name="distance_km">%1$s km in a straight line</string>
+    <string name="distance_very_close">Less than 0.1 km away</string>
+    <string name="typical_car">Worked out for a typical car: %1$s litres per refuel and %2$s l/100 km.</string>
+    <string name="consulted_at">Checked at %1$s · Ministry data</string>
+    <string name="nearby_title">Within %1$s km, cheapest first</string>
+    <string name="loading">Checking official prices</string>
+    <string name="refresh">Refresh</string>
+    <string name="retry">Try again</string>
+    <string name="empty_title">No station within %1$s km sells this fuel</string>
+    <string name="empty_detail">This first version only covers the province of Valencia.</string>
+    <string name="error_no_connection">You seem to be offline</string>
+    <string name="error_unavailable">The official price service is not responding</string>
+    <string name="error_unreadable">The official service sent data we cannot read</string>
+    <string name="refresh_failed">Could not refresh: %1$s. These are the last good prices.</string>
+</resources>
