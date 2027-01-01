@@ -41,7 +41,7 @@ Decisions are in [docs/adr](docs/adr).
 
 ## Build
 
-Needs JDK 17 or later and the Android SDK.
+Needs JDK 21 and the Android SDK.
 
 ```bash
 ./gradlew :androidApp:assembleDebug
