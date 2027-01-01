@@ -20,6 +20,8 @@ and then. An old price is still useful if the app says how old it is. A blank sc
   so there are no migrations to maintain. What the user creates (their car, their usual station) will
   live in a separate store that is never dropped.
 - Database tests use a real SQLite file on the JVM. That is the only reason for the `jvm()` target.
+  A test on an emulator checks that the app opens with saved prices, because Android loads its own
+  build of SQLite.
 
 ## Alternatives
 

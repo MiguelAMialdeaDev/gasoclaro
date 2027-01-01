@@ -29,6 +29,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
                 targetSdk = catalog.intVersion("android-targetSdk")
                 versionCode = 2
                 versionName = "0.2.0"
+                testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
             }
             compileOptions.apply {
                 sourceCompatibility = javaVersion

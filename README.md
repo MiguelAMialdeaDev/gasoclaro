@@ -46,6 +46,7 @@ Needs JDK 21 and the Android SDK.
 ```bash
 ./gradlew :androidApp:assembleDebug
 ./gradlew testAndroidHostTest :core:data:jvmTest :androidApp:testDebugUnitTest
+./gradlew :androidApp:connectedDebugAndroidTest   # needs a phone or an emulator
 ./gradlew :androidApp:recordRoborazziDebug   # refresh the screenshots
 ```
 
