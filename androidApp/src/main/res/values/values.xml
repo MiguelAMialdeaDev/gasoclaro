@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Gasoclaro</string>
+    <color name="brand">#0B5D57</color>
+</resources>
