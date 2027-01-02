@@ -53,4 +53,7 @@ jobs:
           api-level: 34
           target: aosp_atd
           arch: x86_64
-          script: ./gradlew :androidApp:connectedDebugAndroidTest
+          # The second line fails when no test ran.
+          script: |
+            ./gradlew :androidApp:connectedDebugAndroidTest
+            grep -rh "<testcase" androidApp/build/outputs/androidTest-results --include=*.xml
